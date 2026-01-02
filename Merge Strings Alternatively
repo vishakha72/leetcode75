@@ -1,0 +1,27 @@
+
+##EXPLANATION
+
+1. firstly we will take res as an empty list
+2. then we will define variable i and j initially as 0
+3. after that we eill put a condition that if len(word1) and len(word2) is less than i and j then :
+    1. we will append first letter of word1, then first letter of word2
+    2. we will increment both the variables i and j and again it will loop 
+4. once we are at the end, all the letters left in word1 or word2 will be added to the res 
+5. at last we need to join all the result.
+
+
+##CODE 
+
+class Solution:
+    def mergeAlternately(self, word1: str, word2: str) -> str:
+        res = []
+        i,j = 0,0
+        while i<len(word1) and j<len(word2):
+            res.append(word1[i])
+            res.append(word2[j])
+            i += 1
+            j += 1
+        res.append(word1[i:])
+        res.append(word2[j:])
+        return "".join(res)
+
